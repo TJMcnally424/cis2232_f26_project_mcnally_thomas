@@ -140,23 +140,10 @@ public class PlayerTrackerDataController {
      * @since 20251201
      */
     @RequestMapping("/submit")
-    public String submit(Model model, HttpServletRequest request, @Valid @ModelAttribute("playerData") PlayerTrackerData playerTrackerData, BindingResult bindingResult) {
-        boolean valid = true;
+    public String submit(Model model, HttpServletRequest request, @Valid @ModelAttribute("skillsAssessment") PlayerTrackerData playerTrackerData, BindingResult bindingResult) {
 
-        ArrayList<String> validationErrors = PlayerTrackerValidationBO.validateInput(playerTrackerData);
-        if (validationErrors.size() > 0) {
-            valid = false;
-        }
-
-        if (!valid || bindingResult.hasErrors()) {
-            System.out.println("--------------------------------------------");
-            System.out.println("Validation error");
-            for (ObjectError error : bindingResult.getAllErrors()) {
-                System.out.println(error.getObjectName() + "-" + error.toString() + "-" + error.getDefaultMessage());
-            }
-            System.out.println("--------------------------------------------");
-            model.addAttribute("playerData", playerTrackerData);
-            model.addAttribute("ValidationErrors", validationErrors);
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("skillsAssessment", playerTrackerData);
             return "playertrackerdata/add";
         }
 

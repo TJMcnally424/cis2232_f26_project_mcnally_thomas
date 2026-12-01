@@ -1,8 +1,7 @@
 package ca.hccis.squash.jpa.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import org.hibernate.annotations.ColumnDefault;
 
 @Entity
@@ -29,15 +28,18 @@ public class PlayerTrackerData {
     private String playerPosition;
 
     @Column(name = "playerGoals")
+    @NotNull
     private Integer playerGoals;
 
     @Column(name = "playerAssists")
+    @NotNull
     private Integer playerAssists;
 
     @Column(name = "playerPenaltyMin")
     private Float playerPenaltyMin;
 
     @Column(name = "playerMatches")
+    @NotNull
     private Integer playerMatches;
 
     @Column(name = "playerWins")
@@ -47,6 +49,7 @@ public class PlayerTrackerData {
     private Integer playerLosses;
 
     @Column(name = "playerShots")
+    @NotNull
     private Integer playerShots;
 
     @Column(name = "playerSaves")
