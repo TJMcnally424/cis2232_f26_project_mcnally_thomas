@@ -1,0 +1,44 @@
+type PlayerTrackerData {
+  id: Int
+  playerFirstName: String
+  playerLastName: String
+  playerPosition: String
+  playerGoals: String
+  playerAssists: Int
+  playerPenaltyMin: Float
+  playerMatches: Int
+  playerWins: Int
+  playerLosses: Int
+  playerShots: Int
+  playerSaves: Int
+  playerPoints: Int
+  playerPointsPerGame: Float
+  playerScoringPercentage: Float
+}
+
+input PlayerTrackerDataInput {
+   playerFirstName: String
+   playerLastName: String
+   playerPosition: String
+   playerGoals: String
+   playerAssists: Int
+   playerPenaltyMin: Float
+   playerMatches: Int
+   playerWins: Int
+   playerLosses: Int
+   playerShots: Int
+   playerSaves: Int
+}
+
+type Query {
+  assessments: [PlayerTrackerData!]!
+  assessmentById(id: Int!): PlayerTrackerData
+  findByFirstName(name: String!): [PlayerTrackerData!]!
+  findByLastName(name: String!): [PlayerTrackerData!]!
+}
+
+type Mutation {
+  createAssessment(input: PlayerTrackerDataInput!): PlayerTrackerData!
+  updateAssessment(id: Int!, input: PlayerTrackerDataInput!): PlayerTrackerData!
+  deleteAssessment(id: Int!): Boolean!
+}
