@@ -17,10 +17,10 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Controller to administer call to api for pirate translator
+ * Controller to administer call to api for weather report
  *
- * @author BJM
- * @since 20241107
+ * @author TJM
+ * @since 20261206
  */
 @Controller
 @RequestMapping("/weather")

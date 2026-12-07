@@ -1,9 +1,9 @@
 package ca.hccis.squash.entity;
 
 /**
- * Entity class to hold the attributes of the bus pass related reports.
- * @author bjmaclean
- * @since 20241010
+ * Entity class to hold the attributes of the weather report.
+ * @author tjmcnally
+ * @since 20261206
  */
 public class Weather {
     private float longitude;
