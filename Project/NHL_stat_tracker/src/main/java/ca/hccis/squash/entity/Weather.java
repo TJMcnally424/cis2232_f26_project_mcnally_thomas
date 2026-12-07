@@ -9,6 +9,11 @@ public class Weather {
     private float longitude;
     private float latitude;
     private String weather;
+    private String temperature;
+
+    public String getTemperature() {return temperature;}
+
+    public void setTemperature(String temperature) {this.temperature = temperature;}
 
     public float getLongitude() {
         return longitude;

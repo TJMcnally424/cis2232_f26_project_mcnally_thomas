@@ -28,6 +28,40 @@ public class WeatherController {
 
     private static final Logger logger = LoggerFactory.getLogger(WeatherController.class);
 
+    //Weather code values for open-meteo
+    private static final String[] WEATHER_CODES = new String[100];
+    static {
+        WEATHER_CODES[0] = "Clear sky";
+        WEATHER_CODES[1] = "Mainly clear";
+        WEATHER_CODES[2] = "Partly cloudy";
+        WEATHER_CODES[3] = "Overcast";
+        WEATHER_CODES[45] = "Fog";
+        WEATHER_CODES[48] = "Depositing rime fog";
+        WEATHER_CODES[51] = "Light drizzle";
+        WEATHER_CODES[53] = "Moderate drizzle";
+        WEATHER_CODES[55] = "Dense drizzle";
+        WEATHER_CODES[56] = "Light freezing drizzle";
+        WEATHER_CODES[57] = "Dense freezing drizzle";
+        WEATHER_CODES[61] = "Slight rain";
+        WEATHER_CODES[63] = "Moderate rain";
+        WEATHER_CODES[65] = "Heavy rain";
+        WEATHER_CODES[66] = "Light freezing rain";
+        WEATHER_CODES[67] = "Heavy freezing rain";
+        WEATHER_CODES[71] = "Slight snowfall";
+        WEATHER_CODES[73] = "Moderate snowfall";
+        WEATHER_CODES[75] = "Heavy snowfall";
+        WEATHER_CODES[77] = "Snow grains";
+        WEATHER_CODES[80] = "Slight rain showers";
+        WEATHER_CODES[81] = "Moderate rain showers";
+        WEATHER_CODES[82] = "Violent rain showers";
+        WEATHER_CODES[85] = "Slight snow showers";
+        WEATHER_CODES[86] = "Heavy snow showers";
+        WEATHER_CODES[95] = "Thunderstorm";
+        WEATHER_CODES[96] = "Thunderstorm with slight hail";
+        WEATHER_CODES[97] = "Heavy thunderstorm";
+        WEATHER_CODES[99] = "Thunderstorm with heavy hail";
+    }
+
     /**
      * Send the user to the weather view
      *
@@ -77,12 +111,15 @@ public class WeatherController {
             double temperature = current.getDouble("temperature_2m");
             double apparentTemp = current.getDouble("apparent_temperature");
             int weatherCode = current.getInt("weather_code");
-            String time = current.getString("time");
 
             // Return retrieved variables
-            String weatherGot =  "Current temp is "+temperature + " °C    " +
+            String tempGot =  "Current temp is "+temperature + " °C    " +
                     "Feels like" + apparentTemp + " °C";
+            String weatherGot = "The weather is currently: " + WEATHER_CODES[weatherCode];
+            weather.setTemperature(tempGot);
             weather.setWeather(weatherGot);
+
+
         }
 
         model.addAttribute("weather", weather);
