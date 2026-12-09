@@ -1,0 +1,32 @@
+package ca.hccis.nhl.bo;
+
+import ca.hccis.nhl.jpa.entity.PlayerTrackerData;
+
+/**
+ * Calculates player stats
+ *
+ * @author Thomas McNally
+ * @since Oct 1, 2026
+ */
+
+public class PlayerTrackerBO {
+
+    public static int totalPoints(PlayerTrackerData player) {
+        //Calculates total points for player
+        return player.getPlayerGoals() + player.getPlayerAssists();
+    }
+
+    public static double pointsPerGame(PlayerTrackerData player) {
+        //Calculates points per game
+        float goals = player.getPlayerGoals();
+        double perGame = (goals + player.getPlayerAssists()) / player.getPlayerMatches();
+        return perGame;
+    }
+
+    public static double scoringPercentage(PlayerTrackerData player) {
+        //Calculates player scoring percentage
+        double goals = (player.getPlayerGoals());
+        return (goals / player.getPlayerShots()) * 100;
+    }
+
+}
