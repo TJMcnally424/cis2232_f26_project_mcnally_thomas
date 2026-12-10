@@ -1,5 +1,6 @@
 package ca.hccis.nhl.controllers;
 
+import ca.hccis.nhl.bo.PlayerTrackerValidationBO;
 import ca.hccis.nhl.entity.PlayerTrackerDataDto;
 import ca.hccis.nhl.jpa.entity.CodeValue;
 import ca.hccis.nhl.jpa.entity.PlayerTrackerData;
@@ -13,6 +14,7 @@ import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -132,14 +134,23 @@ public class PlayerTrackerDataController {
      * @param model
      * @param request
      * @param playerTrackerData what is being added or modified
-     * @return add with errors or busPass
+     * @return add with errors
      * @author CIS2232
      * @since 20251201
      */
     @RequestMapping("/submit")
     public String submit(Model model, HttpServletRequest request, @Valid @ModelAttribute("skillsAssessment") PlayerTrackerData playerTrackerData, BindingResult bindingResult) {
-
-        if (bindingResult.hasErrors()) {
+        boolean isValid = true;
+        ArrayList<String> validationErrors = PlayerTrackerValidationBO.validateInput(playerTrackerData);
+        if (!validationErrors.isEmpty()) {
+            isValid = false;
+        }
+        if (!isValid || bindingResult.hasErrors()) {
+            System.out.println("--------------------------------------------");
+            System.out.println("Validation error - BJM");
+            for (ObjectError error : bindingResult.getAllErrors()) {
+                System.out.println(error.getObjectName() + "-" + error.toString() + "-" + error.getDefaultMessage());
+            }
             model.addAttribute("skillsAssessment", playerTrackerData);
             return "playertrackerdata/add";
         }
@@ -157,8 +168,8 @@ public class PlayerTrackerDataController {
      *
      * @param model
      * @return view for list
-     * @author BJM
-     * @since 2025-12-01
+     * @author TJM
+     * @since 2026-12-01
      */
     @RequestMapping("/search")
     public String search(Model model, @ModelAttribute("assessment") PlayerTrackerData playerTrackerData) {

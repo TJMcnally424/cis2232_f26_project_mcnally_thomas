@@ -15,7 +15,7 @@
 
         <!--Adding ability to search by player name-->
     <form th:object="${assessment}" action="replacedBeforePageRendered" th:action="@{/playertrackerdata/search}"  method="post">
-        <label for="name">Player First Name</label>
+        <label for="name">Player Name</label>
         <input type="text" id="name" th:field="${assessment.playerFirstName}"/>
         <button type="submit">Search</button>
     </form>

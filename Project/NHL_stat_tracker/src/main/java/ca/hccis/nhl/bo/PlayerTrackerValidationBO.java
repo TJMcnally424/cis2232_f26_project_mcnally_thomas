@@ -9,11 +9,11 @@ public class PlayerTrackerValidationBO {
     public static ArrayList<String> validateInput(PlayerTrackerData playerTrackerData) {
         ArrayList<String> errors = new ArrayList<>();
 
-        if (playerTrackerData.getPlayerFirstName() == null || playerTrackerData.getPlayerLastName() == null) {
-            errors.add("Player First Name or Player Last Name is missing");
-        }
         if (playerTrackerData.getPlayerShots() < playerTrackerData.getPlayerGoals()) {
             errors.add("Player Shots must be greater than or equal to Player Goals");
+        }
+        if (playerTrackerData.getPlayerWins()+playerTrackerData.getPlayerLosses()<playerTrackerData.getPlayerMatches()) {
+            errors.add("Wins + losses cannot be greater than Matches played");
         }
         return errors;
     }
