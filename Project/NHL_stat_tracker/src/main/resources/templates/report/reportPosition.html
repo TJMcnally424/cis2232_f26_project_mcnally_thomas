@@ -53,7 +53,7 @@ label {
         </thead>
         <tbody>
         <tr th:each="item,iterStat : ${reportInput.playerTrackerData}">
-            <!--TODO: Report necessary fields -->
+            <!--Report necessary fields -->
             <td th:text="${item.id}"></td>
             <td th:text="${item.playerFirstName}"></td>
             <td th:text="${item.playerLastName}"></td>

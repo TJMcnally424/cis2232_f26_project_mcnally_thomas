@@ -78,7 +78,6 @@ table{
     justify-content: space-between
 }
 
-/*TODO:merge this with centered instead.*/
 .table-container {
     margin: 0 auto
 }
@@ -90,7 +89,6 @@ table{
 
 .flex-sp-btw {
     display: flex;
-    /*TODO: find way to tell NetBeans to ignore this.*/
     justify-content: space-evenly;
 }
 
@@ -137,11 +135,7 @@ table{
     text-align:center
 }
 
-/*reason why this ain't up there is because i want him to see it
-TODO: change to html instead of using root.*/
-/*:root{
-    background-color:var(--main-color-light);
-}*/
+
 
 /*blue on blisque is ugly.*/
 .navbar-link:not(.is-arrowless)::after{
