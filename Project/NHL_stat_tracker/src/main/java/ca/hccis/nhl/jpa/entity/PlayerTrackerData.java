@@ -15,15 +15,18 @@ public class PlayerTrackerData {
     @Size(max = 50)
     @NotNull
     @Column(name = "playerFirstName", nullable = false, length = 50)
+    @NotEmpty
     private String playerFirstName;
 
     @Size(max = 50)
     @NotNull
     @Column(name = "playerLastName", nullable = false, length = 50)
+    @NotEmpty
     private String playerLastName;
 
     @Size(max = 50)
     @NotNull
+    @NotEmpty
     @Column(name = "playerPosition", nullable = false, length = 50)
     private String playerPosition;
 
@@ -36,6 +39,7 @@ public class PlayerTrackerData {
     private Integer playerAssists;
 
     @Column(name = "playerPenaltyMin")
+    @NotNull
     private Float playerPenaltyMin;
 
     @Column(name = "playerMatches")
@@ -43,9 +47,11 @@ public class PlayerTrackerData {
     private Integer playerMatches;
 
     @Column(name = "playerWins")
+    @NotNull
     private Integer playerWins;
 
     @Column(name = "playerLosses")
+    @NotNull
     private Integer playerLosses;
 
     @Column(name = "playerShots")
@@ -53,6 +59,7 @@ public class PlayerTrackerData {
     private Integer playerShots;
 
     @Column(name = "playerSaves")
+    @NotNull
     private Integer playerSaves;
 
     @Column(name = "playerPoints")

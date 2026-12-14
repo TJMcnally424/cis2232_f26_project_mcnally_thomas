@@ -71,7 +71,7 @@ public class PlayerTrackerDataController {
      * @param id ID
      * @return redirect to the list page
      * @author BJM
-     * @since 20251201
+     * @since 20261015
      */
     @RequestMapping("/delete/{id}")
     public String delete(Model model, @PathVariable int id) {
@@ -109,8 +109,8 @@ public class PlayerTrackerDataController {
      *
      * @param id    ID
      * @param model
-     * @author BJM
-     * @since 20251201
+     * @author TJM
+     * @since 20261015
      */
     @RequestMapping("/edit/{id}")
     public String edit(@PathVariable int id, Model model, HttpSession session) {
@@ -141,17 +141,18 @@ public class PlayerTrackerDataController {
     @RequestMapping("/submit")
     public String submit(Model model, HttpServletRequest request, @Valid @ModelAttribute("skillsAssessment") PlayerTrackerData playerTrackerData, BindingResult bindingResult) {
         boolean isValid = true;
+
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("skillsAssessment", playerTrackerData);
+            return "playertrackerdata/add";
+        }
+
         ArrayList<String> validationErrors = PlayerTrackerValidationBO.validateInput(playerTrackerData);
         if (!validationErrors.isEmpty()) {
             isValid = false;
         }
-        if (!isValid || bindingResult.hasErrors()) {
-            System.out.println("--------------------------------------------");
-            System.out.println("Validation error - BJM");
-            for (ObjectError error : bindingResult.getAllErrors()) {
-                System.out.println(error.getObjectName() + "-" + error.toString() + "-" + error.getDefaultMessage());
-            }
-            model.addAttribute("skillsAssessment", playerTrackerData);
+
+        if (!isValid) {
             return "playertrackerdata/add";
         }
 
@@ -192,6 +193,14 @@ public class PlayerTrackerDataController {
         return "playertrackerdata/list";
     }
 
+    /**
+     * Search for a player name
+     *
+     * @param model
+     * @return list edit
+     * @author TJM
+     * @since 2026-12-01
+     */
     @RequestMapping("/list/edit")
     public String showCreateForm(Model model) {
         PlayerTrackerDataDto playerTrackerDataForm = new PlayerTrackerDataDto();
@@ -207,10 +216,16 @@ public class PlayerTrackerDataController {
         return "playertrackerdata/listedit";
     }
 
+    /**
+     * Search for a player name
+     *
+     * @param model
+     * @return List edit submit
+     * @author TJM
+     * @since 2026-12-01
+     */
     @RequestMapping("/list/edit/submit")
     public String listEditSubmit(@ModelAttribute PlayerTrackerDataDto form, Model model) {
-
-        //TODO calculate all scores before saving
 
         _ptdcr.saveAll(form.getAssessments());
 

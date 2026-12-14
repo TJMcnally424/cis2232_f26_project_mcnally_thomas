@@ -110,7 +110,7 @@ public class WeatherController {
 
             // Return retrieved variables
             String tempGot =  "Current temp is "+temperature + " °C    " +
-                    "Feels like" + apparentTemp + " °C";
+                    "Feels like " + apparentTemp + " °C";
             String weatherGot = "The weather is currently: " + WEATHER_CODES[weatherCode];
             weather.setTemperature(tempGot);
             weather.setWeather(weatherGot);
